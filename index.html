@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101020">
+<title>YouTubeverse AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#101020;color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;display:flex;
+flex-direction:column;
+}
+header{
+padding:22px;text-align:center;
+background:#191932;border-bottom:1px solid #494078;
+}
+h1{color:#bba2ff;margin:0}
+header p{color:#aaa;margin-bottom:0}
+#chat{flex:1;padding:18px;overflow-y:auto}
+.msg{
+padding:13px 16px;margin:12px 0;
+border-radius:14px;max-width:90%;
+line-height:1.5;white-space:pre-wrap;
+}
+.ai{background:#272442;border:1px solid #51457c}
+.user{background:#493c82;margin-left:auto}
+footer{
+padding:14px;display:flex;gap:8px;
+background:#191932;
+}
+input{
+flex:1;min-width:0;padding:14px;
+border-radius:10px;border:1px solid #62558b;
+background:#25243c;color:white;
+}
+button{
+padding:13px 17px;border:0;
+border-radius:10px;background:#8964db;
+color:white;font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>YOUTUBEVERSE AI</h1>
+<p>Crónicas do Universo</p>
+</header>
+<main id="chat">
+<div class="msg ai">Olá! Sou a YouTubeverse AI. Estou pronta para ajudar a desenvolver personagens, poderes, episódios e histórias do teu universo!</div>
+</main>
+<footer>
+<input id="message" placeholder="Escreve uma mensagem...">
+<button onclick="send()">Enviar</button>
+</footer>
+<script>
+function send(){
+const input=document.getElementById("message");
+const chat=document.getElementById("chat");
+const value=input.value.trim();
+if(!value)return;
+const user=document.createElement("div");
+user.className="msg user";
+user.textContent=value;
+chat.appendChild(user);
+const answer=document.createElement("div");
+answer.className="msg ai";
+answer.textContent="Mensagem recebida! A ligação ao modelo de inteligência artificial será adicionada na próxima etapa.";
+chat.appendChild(answer);
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
